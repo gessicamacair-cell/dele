@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrew & Gessica</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff6ec7, #b833ff, #4c00ff); /* pink → purple → deep blue */
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* ⭐ STAR BACKGROUND */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+header {
+    padding: 40px 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+header h1 {
+    font-size: 3rem;
+}
+
+nav {
+    margin: 20px 0;
+}
+
+nav button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: white;
+    color: #1e3c72;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #ff4b8b;
+    color: white;
+    transform: scale(1.05);
+}
+
+section {
+    display: none;
+    padding: 40px 20px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.active {
+    display: block;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: auto;
+    backdrop-filter: blur(10px);
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gallery img {
+    width: 250px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+#counter {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff4b8b;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ STARS -->
+<div class="stars" id="stars"></div>
+
+<header>
+    <h1>Andrew ❤️ Gessica</h1>
+    <p>A love story written in the stars ✨</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">About Andrew</button>
+    <button onclick="showPage('story')">Story</button>
+    <button onclick="showPage('gallery')">Gallery</button>
+    <button onclick="showPage('time')">Time Together ⏳</button>
+    <button onclick="showPage('surprise')">Surprise 💌</button>
+</nav>
+
+<section id="home" class="active">
+    <div class="card">
+        <h2>Andrew Armstrong</h2>
+        <p><strong>Age:</strong> 28 years old</p>
+        <p><strong>Born:</strong> England</p>
+        <p><strong>Profession:</strong> IT Manager</p>
+        <br>
+        <p>
+            Andrew is intelligent, strategic, and dedicated. As an IT manager, he leads
+            with organization and innovation. But behind the analytical mind, there is
+            a romantic soul who believes in true love.
+        </p>
+    </div>
+</section>
+
+<section id="story">
+    <div class="card">
+        <h2>How It All Started</h2>
+        <p>
+            They met in London at a dance event. Gessica mentioned she was Brazilian,
+            living in Italy, and she didn’t speak English very well.
+        </p>
+        <p>
+            Andrew said a simple "Hi" in Italian, and that sparked a kind, gentle
+            connection that lasted all day. They laughed, shared stories, and at
+            the end of the day, they exchanged WhatsApp numbers. From that moment,
+            they never stopped talking.
+        </p>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Special Moments</h2>
+    <div class="gallery">
+        <img src="foto1.jpg" alt="Andrew & Gessica 1">
+        <img src="foto2.jpg" alt="Andrew & Gessica 2">
+        <img src="foto3.jpg" alt="Andrew & Gessica 3">
+    </div>
+</section>
+
+<section id="time">
+    <div class="card">
+        <h2>Since April 11, 2024 💖</h2>
+        <p id="counter"></p>
+    </div>
+</section>
+
+<section id="surprise">
+    <div class="card">
+        <h2>To Andrew 💖</h2>
+        <p id="message"></p>
+        <br>
+        <button onclick="showMessage()">Click to read 💕</button>
+    </div>
+</section>
+
+<footer>
+    Made with endless love ❤️
+</footer>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<script>
+function showPage(page) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+}
+
+function showMessage() {
+    document.getElementById("message").innerHTML =
+        "Andrew, I am so grateful to have you in my life. Every moment with you is a treasure, " +
+        "and I can't wait to build our future together. You make me feel safe, happy, and loved " +
+        "every single day. I love you endlessly. 💖";
+}
+
+// ⏳ COUNTER
+const startDate = new Date("2024-04-11T00:00:00");
+
+function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("counter").innerHTML =
+        days + " days 💕 " +
+        hours + " hours 💕 " +
+        minutes + " minutes 💕 " +
+        seconds + " seconds 💕";
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+// ⭐ GENERATE STARS
+const starsContainer = document.getElementById("stars");
+for(let i=0; i<150; i++){
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+    star.style.animationDuration = (Math.random()*3 + 1) + "s";
+    starsContainer.appendChild(star);
+}
+
+// 🎵 MUSIC
+const music = document.getElementById("music");
+function toggleMusic() {
+    if(music.paused){ music.play(); }
+    else { music.pause(); }
+}
+</script>
+
+</body>
+</html>
